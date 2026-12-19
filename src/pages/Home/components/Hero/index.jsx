@@ -42,7 +42,7 @@ export default function Hero() {
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="cta-oficial">
                 Pedir orçamento
               </a>
-              <a href="#/catalogo" className={styles.btnOutline}>
+              <a href="/catalogo" className={styles.btnOutline}>
                 Ver catálogo →
               </a>
             </div>
@@ -56,7 +56,7 @@ export default function Hero() {
             alt="Jardim residencial florido com gramado, canteiros coloridos e árvores em frente a uma casa"
             className={styles.photo}
             style={{ transform: `translate3d(0, ${photoParallax}px, 0) scale(1.12)` }}
-            fetchPriority="high"
+            fetchpriority="high"
           />
           <div className={styles.photoShade} aria-hidden="true" />
 

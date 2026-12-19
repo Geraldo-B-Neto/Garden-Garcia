@@ -54,7 +54,7 @@ export default function VisiteLoja() {
               <a href={whatsappLink('Olá! Queria saber o horário da loja e o que tem disponível.')} target="_blank" rel="noopener noreferrer" className={styles.btnOutline}>
                 Falar no WhatsApp
               </a>
-              <a href="#/catalogo" className={styles.textLink}>
+              <a href="/catalogo" className={styles.textLink}>
                 Ver catálogo →
               </a>
             </div>

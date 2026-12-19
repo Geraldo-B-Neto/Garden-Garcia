@@ -18,7 +18,7 @@ import maosTerra from '../assets/garden/maos-terra.jpg';
 import espadaVasoRosa from '../assets/garden/espada-vaso-rosa.jpg';
 
 /**
- * Catálogo da loja (#/catalogo).
+ * Catálogo da loja (/catalogo e /catalogo/<categoria>).
  *
  * CONFIRME COM A LOJA antes de publicar: os itens foram montados a partir das categorias da loja
  * e das plantas que aparecem no Instagram (marcadas com instagram: true). Não há preços de propósito:

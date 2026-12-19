@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import SectionContainer from '../../components/SectionContainer';
-import { catalogCategories, catalogItems, lightOptions } from '../../data/catalogData';
+import { useContent } from '../../content/ContentContext';
 import { siteInfo, whatsappLink, mapsUrl } from '../../data/siteInfo';
 import { playSproutPopSound } from '../../utils/soundEffects';
 import styles from './styles.module.css';
@@ -11,19 +11,13 @@ const ALL = 'todos';
 const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export default function Catalogo({ initialCategory }) {
+  const { catalogCategories, catalogItems, lightOptions } = useContent();
   const validCategory = catalogCategories.some((c) => c.id === initialCategory) ? initialCategory : ALL;
   const [category, setCategory] = useState(validCategory);
   const [light, setLight] = useState(ALL);
   const [query, setQuery] = useState('');
   const [list, setList] = useState([]);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `Catálogo · ${siteInfo.name} · ${siteInfo.city}/${siteInfo.state}`;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim());
@@ -33,7 +27,7 @@ export default function Catalogo({ initialCategory }) {
       if (q && !normalize(`${item.name} ${item.scientific} ${item.description}`).includes(q)) return false;
       return true;
     });
-  }, [category, light, query]);
+  }, [catalogItems, category, light, query]);
 
   const countByCategory = (id) => catalogItems.filter((i) => i.category === id).length;
   const categoryOf = (id) => catalogCategories.find((c) => c.id === id);
@@ -63,8 +57,8 @@ export default function Catalogo({ initialCategory }) {
       <SectionContainer>
         {/* Navegação superior */}
         <nav className={styles.topNav} aria-label="Navegação do catálogo">
-          <a href="#servicos" className={styles.backLink}>← VOLTAR AO SITE</a>
-          <a href="#/servico/loja-mudas-e-produtos" className={styles.topLink}>SOBRE A LOJA</a>
+          <a href="/#servicos" className={styles.backLink}>← VOLTAR AO SITE</a>
+          <a href="/servico/loja-mudas-e-produtos" className={styles.topLink}>SOBRE A LOJA</a>
         </nav>
 
         {/* Cabeçalho */}

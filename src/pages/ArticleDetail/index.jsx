@@ -1,28 +1,15 @@
-import { useEffect } from 'react';
 import SectionContainer from '../../components/SectionContainer';
-import { postsData } from '../../data/postsData';
+import { useContent } from '../../content/ContentContext';
 import styles from './styles.module.css';
 
 export default function ArticleDetail({ articleId }) {
+  const { posts: postsData } = useContent();
   // Localiza o artigo pelo ID ou utiliza o primeiro por padrão
   const articleIndex = postsData.findIndex((p) => p.id === articleId);
   const article = articleIndex !== -1 ? postsData[articleIndex] : postsData[0];
 
   const prevArticle = articleIndex > 0 ? postsData[articleIndex - 1] : postsData[postsData.length - 1];
   const nextArticle = articleIndex < postsData.length - 1 ? postsData[articleIndex + 1] : postsData[0];
-
-  // Rola ao topo suavemente ao entrar
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [articleId]);
-
-  const handleBackToDiary = () => {
-    window.location.hash = '#diario';
-  };
-
-  const handleNavigateToArticle = (id) => {
-    window.location.hash = `#/artigo/${id}`;
-  };
 
   const getTagClass = (variant) => {
     switch (variant) {
@@ -43,13 +30,9 @@ export default function ArticleDetail({ articleId }) {
       <SectionContainer>
         {/* Barra de Navegação Superior / Breadcrumb */}
         <nav className={styles.topNav} aria-label="Navegação do Artigo">
-          <button
-            type="button"
-            onClick={handleBackToDiary}
-            className={styles.backButton}
-          >
+          <a href="/#diario" className={styles.backButton}>
             ← VOLTAR ÀS DICAS
-          </button>
+          </a>
 
           <div className={styles.navMetaRight}>
             <span className={`${styles.tag} ${getTagClass(article.tagVariant)}`}>
@@ -252,33 +235,21 @@ export default function ArticleDetail({ articleId }) {
 
           {/* Navegação Entre Artigos (Anterior / Próximo) */}
           <div className={styles.paginationRow}>
-            <button
-              type="button"
-              onClick={() => handleNavigateToArticle(prevArticle.id)}
-              className={styles.paginationButton}
-            >
+            <a href={`/artigo/${prevArticle.id}`} className={styles.paginationButton}>
               <span className={styles.paginationLabel}>← DICA ANTERIOR</span>
               <span className={styles.paginationTitle}>{prevArticle.title}</span>
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => handleNavigateToArticle(nextArticle.id)}
-              className={`${styles.paginationButton} ${styles.paginationNext}`}
-            >
+            <a href={`/artigo/${nextArticle.id}`} className={`${styles.paginationButton} ${styles.paginationNext}`}>
               <span className={styles.paginationLabel}>PRÓXIMA DICA →</span>
               <span className={styles.paginationTitle}>{nextArticle.title}</span>
-            </button>
+            </a>
           </div>
 
           <div className={styles.bottomActions}>
-            <button
-              type="button"
-              onClick={handleBackToDiary}
-              className={styles.returnButton}
-            >
+            <a href="/#diario" className={styles.returnButton}>
               VOLTAR ÀS DICAS
-            </button>
+            </a>
           </div>
         </footer>
       </SectionContainer>

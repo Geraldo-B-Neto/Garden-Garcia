@@ -1,21 +1,13 @@
 import SectionContainer from '../../../../components/SectionContainer';
 import Accordion from '../../../../components/Accordion';
-import { faqData } from '../../../../data/faqData';
+import { useContent } from '../../../../content/ContentContext';
 import { whatsappLink } from '../../../../data/siteInfo';
 import styles from './styles.module.css';
 
-// Dados estruturados para o Google exibir as perguntas nos resultados de busca
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqData.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-};
-
 export default function FaqSection() {
+  // O FAQPage (dados estruturados) é gerado no <head> por src/seo/seo.js
+  const { faq } = useContent();
+
   return (
     <section id="faq" className={styles.section}>
       <SectionContainer>
@@ -37,15 +29,10 @@ export default function FaqSection() {
           </div>
 
           <div className="reveal delay1">
-            <Accordion items={faqData} />
+            <Accordion items={faq} />
           </div>
         </div>
       </SectionContainer>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
     </section>
   );
 }

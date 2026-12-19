@@ -36,7 +36,8 @@ export function getAgencyStatus() {
  * Hook React para obter a hora de Brasília atualizada em tempo real (com segundos)
  */
 export function useBrasiliaClock(intervalMs = 1000) {
-  const [time, setTime] = useState(getBrasiliaTimeString(true));
+  // Começa com um marcador neutro: o horário real só existe no navegador (evita diferença na hidratação)
+  const [time, setTime] = useState('--:--:--');
   const [status, setStatus] = useState(getAgencyStatus());
 
   useEffect(() => {

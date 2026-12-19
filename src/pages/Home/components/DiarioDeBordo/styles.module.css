@@ -54,6 +54,7 @@
   position: relative;
   cursor: pointer;
   text-decoration: none;
+  color: inherit;
   transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 

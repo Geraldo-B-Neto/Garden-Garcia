@@ -25,7 +25,8 @@ import hortaFolhas from '../assets/garden/horta-folhas.jpg';
  * página do Facebook (manutenção de jardins, plantio, limpeza de lotes, paisagismo)
  * e cadastro da empresa (comércio varejista de plantas e flores).
  *
- * Cada item vira um card na Home (#servicos) e uma página própria em #/servico/<slug>.
+ * Cada item vira um card na Home (/#servicos) e uma página própria em /servico/<slug>.
+ * Com um CMS ligado (Sanity ou Supabase), o conteúdo de lá é mesclado por cima deste (src/content/merge.js).
  * As fotos são de banco de imagens: troque pelas fotos reais dos destaques PROJETOS e RESULTADOS.
  */
 export const servicesData = [

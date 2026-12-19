@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://germinacode.com.br/sitemap.xml
-

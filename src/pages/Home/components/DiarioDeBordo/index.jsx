@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import SectionContainer from '../../../../components/SectionContainer';
-import { postsData } from '../../../../data/postsData';
+import { useContent } from '../../../../content/ContentContext';
+import { navigate } from '../../../../router';
 import { siteInfo } from '../../../../data/siteInfo';
 import { playMotionLineSound } from '../../../../utils/soundEffects';
 import styles from './styles.module.css';
 
 export default function DiarioDeBordo() {
+  const { posts: postsData } = useContent();
   const [navigatingId, setNavigatingId] = useState(null);
 
   const getTagClass = (variant) => {
@@ -17,13 +19,13 @@ export default function DiarioDeBordo() {
     }
   };
 
-  const handleArticleClick = (postId) => {
+  // Link real para o Google; no clique comum toca a animação antes de abrir o artigo
+  const handleArticleClick = (event, postId) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
     setNavigatingId(postId);
     playMotionLineSound();
-    setTimeout(() => {
-      window.location.hash = `#/artigo/${postId}`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 280);
+    setTimeout(() => navigate(`/artigo/${postId}`), 280);
   };
 
   const delayClasses = ['delay1', 'delay2', 'delay3', 'delay4'];
@@ -42,14 +44,11 @@ export default function DiarioDeBordo() {
         {/* Lista Vertical com Revelação em Cascata e Motion Line */}
         <div className={styles.postsList}>
           {postsData.map((post, index) => (
-            <article 
-              key={post.id} 
+            <a
+              key={post.id}
+              href={`/artigo/${post.id}`}
               className={`${styles.postItem} ${navigatingId === post.id ? styles.postNavigating : ''} reveal ${delayClasses[index] || ''}`}
-              onClick={() => handleArticleClick(post.id)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && handleArticleClick(post.id)}
-              aria-label={`Ler dica: ${post.title}`}
+              onClick={(e) => handleArticleClick(e, post.id)}
             >
               <div className={styles.postMetaTop}>
                 <span className={`${styles.tag} ${getTagClass(post.tagVariant)}`}>
@@ -76,7 +75,7 @@ export default function DiarioDeBordo() {
               <div className={styles.motionLineTrack}>
                 <div className={`${styles.motionLine} ${navigatingId === post.id ? styles.motionLineActive : ''}`} />
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </SectionContainer>

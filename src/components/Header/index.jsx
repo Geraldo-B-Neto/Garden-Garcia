@@ -2,19 +2,20 @@ import { useState } from 'react';
 import SectionContainer from '../SectionContainer';
 import Button from '../Button';
 import { isMuted, toggleAudioMute, playSproutPopSound } from '../../utils/soundEffects';
+import { whatsappLink } from '../../data/siteInfo';
 import styles from './styles.module.css';
 
 const NAV_ITEMS = [
-  { href: '#hero', label: 'Início' },
-  { href: '#servicos', label: 'Serviços & Produtos' },
-  { href: '#/catalogo', label: 'Catálogo' },
-  { href: '#metodologia', label: 'Como Trabalhamos' },
-  { href: '#avaliacoes', label: 'Avaliações' },
-  { href: '#loja', label: 'Visite a Loja' },
-  { href: '#calendario', label: 'Calendário do Jardim' },
-  { href: '#diario', label: 'Dicas & Curiosidades' },
-  { href: '#faq', label: 'Perguntas Frequentes' },
-  { href: '#/contato', label: 'Contato' },
+  { href: '/', label: 'Início' },
+  { href: '/#servicos', label: 'Serviços & Produtos' },
+  { href: '/catalogo', label: 'Catálogo' },
+  { href: '/#metodologia', label: 'Como Trabalhamos' },
+  { href: '/#avaliacoes', label: 'Avaliações' },
+  { href: '/#loja', label: 'Visite a Loja' },
+  { href: '/#calendario', label: 'Calendário do Jardim' },
+  { href: '/#diario', label: 'Dicas & Curiosidades' },
+  { href: '/#faq', label: 'Perguntas Frequentes' },
+  { href: '/contato', label: 'Contato' },
 ];
 
 export default function Header() {
@@ -37,7 +38,7 @@ export default function Header() {
       <SectionContainer>
         <div className={styles.topBar}>
           {/* Logotipo: broto entre folhas + gardengarcia */}
-          <a href="#" className={styles.logoLink} aria-label="Garden Garcia - Página Inicial">
+          <a href="/" className={styles.logoLink} aria-label="Garden Garcia - Página Inicial">
             <svg viewBox="0 0 212 42" fill="none" className={styles.logoSvg}>
               {/* Folha Esquerda */}
               <path d="M17 36 C8 34 3 27 2 12 C10 15 15 23 17 36 Z"
@@ -123,7 +124,14 @@ export default function Header() {
           <p style={{ marginBottom: '1.25rem', color: 'var(--color-papel)', lineHeight: '1.5' }}>
             Pronto para transformar seu quintal em um jardim bonito e bem cuidado?
           </p>
-          <Button variant="primary" as="a" href="#contato" onClick={closeNav}>
+          <Button
+            variant="primary"
+            as="a"
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeNav}
+          >
             Pedir Orçamento
           </Button>
         </div>

@@ -1,34 +1,26 @@
-import { useEffect } from 'react';
 import SectionContainer from '../../components/SectionContainer';
 import Accordion from '../../components/Accordion';
 import CtaSection from '../../components/CtaSection';
-import { servicesData, getServiceBySlug } from '../../data/servicesData';
+import { useContent, getServiceBySlug } from '../../content/ContentContext';
 import { siteInfo, whatsappLink, mapsUrl } from '../../data/siteInfo';
 import styles from './styles.module.css';
 
 export default function ServicoDetail({ slug }) {
-  const service = getServiceBySlug(slug) ?? servicesData[0];
+  const { services: servicesData } = useContent();
+  const service = getServiceBySlug({ services: servicesData }, slug) ?? servicesData[0];
   const index = servicesData.indexOf(service);
   const prev = servicesData[(index - 1 + servicesData.length) % servicesData.length];
   const next = servicesData[(index + 1) % servicesData.length];
   const others = servicesData.filter((s) => s.slug !== service.slug);
   const isProduct = service.kind === 'produto';
 
-  // Título da aba do navegador por página
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = `${service.title} · ${siteInfo.name} · ${siteInfo.city}/${siteInfo.state}`;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [service]);
 
   return (
     <article className={styles.page}>
       <SectionContainer>
         {/* Navegação superior */}
         <nav className={styles.topNav} aria-label="Navegação do serviço">
-          <a href="#servicos" className={styles.backLink}>← TODOS OS SERVIÇOS</a>
+          <a href="/#servicos" className={styles.backLink}>← TODOS OS SERVIÇOS</a>
           <span className={styles.crumb}>
             {isProduct ? 'LOJA' : `SERVIÇO ${service.number} / 0${servicesData.filter((s) => s.kind === 'servico').length}`}
           </span>
@@ -53,7 +45,7 @@ export default function ServicoDetail({ slug }) {
             </a>
             {isProduct ? (
               <>
-                <a href="#/catalogo" className={styles.btnOutline}>
+                <a href="/catalogo" className={styles.btnOutline}>
                   Ver catálogo →
                 </a>
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={styles.btnOutline}>
@@ -104,7 +96,7 @@ export default function ServicoDetail({ slug }) {
                       <p className={styles.productText}>{product.description}</p>
                       <div className={styles.productLinks}>
                         {product.catalogCategory && (
-                          <a href={`#/catalogo/${product.catalogCategory}`} className={styles.productLink}>
+                          <a href={`/catalogo/${product.catalogCategory}`} className={styles.productLink}>
                             VER NO CATÁLOGO →
                           </a>
                         )}
@@ -191,7 +183,7 @@ export default function ServicoDetail({ slug }) {
           </div>
           <div className={styles.othersGrid}>
             {others.map((other) => (
-              <a key={other.slug} href={`#/servico/${other.slug}`} className={styles.otherCard}>
+              <a key={other.slug} href={`/servico/${other.slug}`} className={styles.otherCard}>
                 <img src={other.image} alt="" className={styles.otherImage} loading="lazy" />
                 <span className={styles.otherLabel}>{other.kind === 'produto' ? 'LOJA' : `SERVIÇO ${other.number}`}</span>
                 <span className={styles.otherTitle}>{other.shortTitle} →</span>
@@ -202,11 +194,11 @@ export default function ServicoDetail({ slug }) {
 
         {/* Anterior / Próximo */}
         <nav className={styles.pagination} aria-label="Navegar entre serviços">
-          <a href={`#/servico/${prev.slug}`} className={styles.pageLink}>
+          <a href={`/servico/${prev.slug}`} className={styles.pageLink}>
             <span className={styles.pageLabel}>← ANTERIOR</span>
             <span className={styles.pageTitle}>{prev.shortTitle}</span>
           </a>
-          <a href={`#/servico/${next.slug}`} className={`${styles.pageLink} ${styles.pageNext}`}>
+          <a href={`/servico/${next.slug}`} className={`${styles.pageLink} ${styles.pageNext}`}>
             <span className={styles.pageLabel}>PRÓXIMO →</span>
             <span className={styles.pageTitle}>{next.shortTitle}</span>
           </a>

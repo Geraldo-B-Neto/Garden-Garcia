@@ -1,11 +1,12 @@
 import SectionContainer from '../../../../components/SectionContainer';
-import { servicesData } from '../../../../data/servicesData';
+import { useContent } from '../../../../content/ContentContext';
 import { playSproutPopSound } from '../../../../utils/soundEffects';
 import styles from './styles.module.css';
 
 const delayClasses = ['delay1', 'delay2', 'delay1', 'delay2', 'delay3'];
 
 export default function ServicosProdutos() {
+  const { services: servicesData } = useContent();
   return (
     <section id="servicos" className={styles.section}>
       <SectionContainer>
@@ -32,7 +33,7 @@ export default function ServicosProdutos() {
               className={`${styles.cell} ${index === 0 ? styles.cardWide : ''} reveal ${delayClasses[index] || ''}`}
             >
             <a
-              href={`#/servico/${service.slug}`}
+              href={`/servico/${service.slug}`}
               className={`${styles.card} ${service.kind === 'produto' ? styles.cardProduct : ''}`}
               onClick={() => playSproutPopSound()}
             >
@@ -62,7 +63,7 @@ export default function ServicosProdutos() {
             <p className={styles.catalogTitle}>Mudas, flores, cactos, hortaliças e insumos.</p>
             <p className={styles.catalogText}>Filtre por categoria ou pela luz do seu espaço e monte uma lista para consultar pelo WhatsApp.</p>
           </div>
-          <a href="#/catalogo" className={styles.catalogBtn}>
+          <a href="/catalogo" className={styles.catalogBtn}>
             Ver catálogo <span aria-hidden="true">→</span>
           </a>
         </div>

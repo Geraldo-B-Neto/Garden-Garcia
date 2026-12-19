@@ -772,3 +772,15 @@
   border-radius: 999px;
   opacity: 1;
 }
+
+/* Botões de navegação viraram links (melhor para SEO): mantém o visual */
+a.backButton,
+a.paginationButton,
+a.returnButton {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.paginationButton {
+  display: flex;
+}

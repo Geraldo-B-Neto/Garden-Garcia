@@ -1,12 +1,14 @@
 {
-  "name": "germina-code",
+  "name": "garden-garcia",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:spa": "vite build",
+    "preview": "vite preview",
+    "cms:seed": "vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/export-cms-seed.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -15,6 +17,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.0.7"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
-

@@ -24,7 +24,7 @@ export default function ExperienceSection() {
               Desde 2021 a Garden Garcia cuida de jardins em Patrocínio. Fazemos paisagismo, plantio, manutenção e limpeza de lotes e quintais, e temos loja física no bairro São Vicente com mudas, flores e produtos para o seu jardim.
             </p>
 
-            <a href="#metodologia" className={styles.aboutLink}>
+            <a href="/#metodologia" className={styles.aboutLink}>
               VEJA COMO TRABALHAMOS <span>→</span>
             </a>
           </div>

@@ -1,10 +1,13 @@
 import SectionContainer from '../SectionContainer';
 import { siteInfo, whatsappLink, mapsUrl } from '../../data/siteInfo';
-import { servicesData } from '../../data/servicesData';
+import { useCurrentYear } from '../../utils/buildDate';
+import { useContent } from '../../content/ContentContext';
 import styles from './styles.module.css';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const { services } = useContent();
+  // Ano do build no HTML estático; o navegador atualiza se o ano mudou
+  const currentYear = useCurrentYear();
 
   return (
     <footer className={styles.footer}>
@@ -40,13 +43,13 @@ export default function Footer() {
           <div>
             <div className={styles.columnTitle}>Serviços &amp; Produtos</div>
             <ul className={styles.linkList}>
-              {servicesData.map((service) => (
+              {services.map((service) => (
                 <li key={service.slug}>
-                  <a href={`#/servico/${service.slug}`} className={styles.link}>{service.shortTitle}</a>
+                  <a href={`/servico/${service.slug}`} className={styles.link}>{service.shortTitle}</a>
                 </li>
               ))}
-              <li><a href="#/catalogo" className={styles.link}>Catálogo da loja</a></li>
-              <li><a href="#faq" className={styles.link}>Perguntas frequentes</a></li>
+              <li><a href="/catalogo" className={styles.link}>Catálogo da loja</a></li>
+              <li><a href="/#faq" className={styles.link}>Perguntas frequentes</a></li>
             </ul>
           </div>
 

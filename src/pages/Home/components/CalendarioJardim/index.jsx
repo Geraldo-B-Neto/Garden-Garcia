@@ -1,19 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNow } from '../../../../utils/buildDate';
 import SectionContainer from '../../../../components/SectionContainer';
 import { seasonsData, getCurrentSeasonId } from '../../../../data/seasonsData';
-import { getServiceBySlug } from '../../../../data/servicesData';
+import { useContent, getServiceBySlug } from '../../../../content/ContentContext';
 import { playLeafRustleSound } from '../../../../utils/soundEffects';
 import styles from './styles.module.css';
 
 const MONTHS = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 
 export default function CalendarioJardim() {
-  const currentSeasonId = getCurrentSeasonId();
-  const currentMonth = new Date().getMonth() + 1;
+  const content = useContent();
+  const now = useNow();
+  const currentSeasonId = getCurrentSeasonId(now);
+  const currentMonth = now.getMonth() + 1;
   const [activeId, setActiveId] = useState(currentSeasonId);
 
+  // Se a estação real for diferente da do build, abre na estação certa
+  useEffect(() => {
+    setActiveId(currentSeasonId);
+  }, [currentSeasonId]);
+
   const active = seasonsData.find((s) => s.id === activeId);
-  const relatedService = getServiceBySlug(active.serviceSlug);
+  const relatedService = getServiceBySlug(content, active.serviceSlug);
 
   const selectSeason = (id) => {
     if (id === activeId) return;
@@ -115,7 +123,7 @@ export default function CalendarioJardim() {
             </ul>
 
             {relatedService && (
-              <a href={`#/servico/${relatedService.slug}`} className={styles.panelLink}>
+              <a href={`/servico/${relatedService.slug}`} className={styles.panelLink}>
                 CONHEÇA O SERVIÇO DE {relatedService.shortTitle.toUpperCase()} <span aria-hidden="true">→</span>
               </a>
             )}

@@ -12,6 +12,9 @@ let lastRustleTime = 0;
 export function getAudioContext() {
   if (typeof window === 'undefined') return null;
 
+  // Sem interação do usuário o navegador bloqueia o áudio: nem cria o contexto (evita avisos no console)
+  if (!audioCtx && navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
+
   if (!audioCtx) {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return null;

@@ -2,10 +2,11 @@ import { useState } from 'react';
 import SectionContainer from '../../components/SectionContainer';
 import Button from '../../components/Button';
 import { siteInfo, whatsappLink, mapsUrl } from '../../data/siteInfo';
-import { servicesData } from '../../data/servicesData';
+import { useContent } from '../../content/ContentContext';
 import styles from './styles.module.css';
 
 export default function Contato() {
+  const { services: servicesData } = useContent();
   const [submitted, setSubmitted] = useState(false);
 
   // Monta a mensagem e abre a conversa no WhatsApp já preenchida
