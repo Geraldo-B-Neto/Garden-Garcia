@@ -88,3 +88,54 @@ code, pre, .font-mono {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-tinta);
 }
+
+/* ==========================================================================
+   CTA OFICIAL: "PEDIR ORÇAMENTO"
+   Verde semente, tipografia mono em caixa alta, cantos levemente arredondados
+   e brilho suave. Use em toda chamada principal para orçamento/WhatsApp.
+   ========================================================================== */
+.cta-oficial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-semente);
+  color: var(--color-tinta);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.95rem 2.25rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(200, 232, 107, 0.25);
+  transition: background-color var(--transition-normal), transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+  user-select: none;
+}
+
+.cta-oficial:hover {
+  background-color: #d8f578;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200, 232, 107, 0.45);
+}
+
+.cta-oficial:active {
+  transform: translateY(0);
+}
+
+.cta-oficial:focus-visible {
+  outline: 2px solid var(--color-tinta);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .cta-oficial {
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+  }
+}

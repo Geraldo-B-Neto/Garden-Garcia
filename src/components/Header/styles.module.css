@@ -167,6 +167,8 @@
   width: 100%;
   max-width: 420px;
   height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   background-color: var(--color-tinta);
   color: var(--color-papel);
   z-index: 102;
@@ -174,6 +176,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: var(--spacing-6);
   transform: translateX(100%);
   transition: transform var(--transition-smooth);
   box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
@@ -209,14 +212,14 @@
 .navList {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
-  margin-top: var(--spacing-8);
+  gap: var(--spacing-1);
+  margin-top: var(--spacing-6);
   list-style: none;
   padding: 0;
 }
 
 .navItem {
-  font-size: var(--font-size-xl);
+  font-size: clamp(1.1rem, 2.4vh, 1.4rem);
   font-weight: var(--font-weight-bold);
   color: var(--color-papel);
   display: flex;

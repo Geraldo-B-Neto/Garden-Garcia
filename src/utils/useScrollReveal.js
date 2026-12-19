@@ -6,7 +6,8 @@ import { playLeafRustleSound } from './soundEffects';
  * Observa qualquer elemento com as classes: .reveal, .revealFade, .revealLeft, .revealScale
  * e aciona um som sutil de folhas farfalhando (com cooldown anti-poluição).
  */
-export function useScrollReveal(threshold = 0.12) {
+export function useScrollReveal(routeKey = '', threshold = 0.12) {
+  // routeKey: muda a cada troca de página, para observar os elementos da nova página
   useEffect(() => {
     // Se não suportar IntersectionObserver (ex: navegadores muito antigos), revela tudo direto
     if (!('IntersectionObserver' in window)) {
@@ -33,13 +34,15 @@ export function useScrollReveal(threshold = 0.12) {
       }
     );
 
-    // Seleciona e observa todos os elementos marcados para animação de entrada
-    const elements = document.querySelectorAll('.reveal, .revealFade, .revealLeft, .revealScale');
+    // Seleciona e observa os elementos ainda não revelados
+    const elements = document.querySelectorAll(
+      '.reveal:not(.revealed), .revealFade:not(.revealed), .revealLeft:not(.revealed), .revealScale:not(.revealed)'
+    );
     elements.forEach((el) => observer.observe(el));
 
     return () => {
-      elements.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
     };
-  }, [threshold]);
+  }, [routeKey, threshold]);
 }
 

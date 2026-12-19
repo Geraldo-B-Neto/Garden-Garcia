@@ -1,0 +1,473 @@
+/* ==========================================================================
+   DOMO VERDE E BROTO INTERATIVO (movido da Hero)
+   O tamanho do domo pode ser ajustado com a variável --dome-width.
+   ========================================================================== */
+/* ==========================================================================
+   PALCO DO DOMO E ANIMAÇÕES DO BROTO
+   ========================================================================== */
+.domeStage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+  will-change: opacity, transform;
+}
+
+.domeStage.entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* O Grande Semicírculo Verde Semente */
+.dome {
+  width: var(--dome-width, min(740px, 88vw));
+  height: calc(var(--dome-width, min(740px, 88vw)) / 2);
+  background-color: var(--color-semente);
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  box-shadow: 0 16px 48px rgba(200, 232, 107, 0.28);
+  transition: background-color 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Efeito Glow no Domo ao Regar */
+.dome.domeGlow {
+  animation: domePulse 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes domePulse {
+  0% {
+    filter: brightness(1);
+    box-shadow: 0 16px 48px rgba(200, 232, 107, 0.28);
+  }
+
+  30% {
+    filter: brightness(1.08);
+    background-color: #d6f779;
+    box-shadow: 0 24px 64px rgba(200, 232, 107, 0.6);
+  }
+
+  100% {
+    filter: brightness(1);
+    background-color: var(--color-semente);
+    box-shadow: 0 16px 48px rgba(200, 232, 107, 0.28);
+  }
+}
+
+/* Botão Interativo: REGAR O BROTO */
+.waterBadge {
+  position: absolute;
+  top: 1%;
+  right: 11%;
+  background-color: var(--color-tinta);
+  color: var(--color-papel);
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 0.85vw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(20, 32, 26, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-normal);
+  z-index: 15;
+  user-select: none;
+}
+
+.waterBadge:hover {
+  background-color: var(--color-broto);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.waterBadge:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* ==========================================================================
+   CHUVA DE GOTAS EM SVG AO REGAR
+   ========================================================================== */
+.dropStream {
+  position: absolute;
+  top: 18%;
+  right: 16%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.dropTrack1 {
+  animation: dropTravel1 0.52s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+.dropTrack2 {
+  animation: dropTravel2 0.58s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0.08s forwards;
+  opacity: 0;
+}
+
+.dropTrack3 {
+  animation: dropTravel3 0.64s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0.16s forwards;
+  opacity: 0;
+}
+
+@keyframes dropTravel1 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translate(-35px, 25px) scale(1.1);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate(-120px, 80px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-155px, 102px) scale(0.3);
+  }
+}
+
+@keyframes dropTravel2 {
+  0% {
+    opacity: 0;
+    transform: translate(10px, -5px) scale(0.5);
+  }
+
+  25% {
+    opacity: 0.9;
+    transform: translate(-25px, 20px) scale(0.9);
+  }
+
+  75% {
+    opacity: 0.9;
+    transform: translate(-110px, 75px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-145px, 98px) scale(0.3);
+  }
+}
+
+@keyframes dropTravel3 {
+  0% {
+    opacity: 0;
+    transform: translate(20px, -10px) scale(0.4);
+  }
+
+  25% {
+    opacity: 0.85;
+    transform: translate(-15px, 18px) scale(0.8);
+  }
+
+  75% {
+    opacity: 0.85;
+    transform: translate(-100px, 70px) scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-135px, 92px) scale(0.2);
+  }
+}
+
+.splashRing {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 11;
+  animation: splashExpand 0.65s ease-out 0.44s forwards;
+  opacity: 0;
+}
+
+@keyframes splashExpand {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+/* ==========================================================================
+   SÍMBOLO CENTRAL: BROTO, FOLHAS EXTRAS E FLORES QUE DESABROCHAM
+   ========================================================================== */
+.symbolContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(6%);
+  position: relative;
+  z-index: 5;
+}
+
+.domeSvg {
+  width: calc(var(--dome-width, min(740px, 88vw)) * 0.39);
+  height: auto;
+  overflow: visible;
+}
+
+/* Chaves { } */
+.bracketLeft,
+.bracketRight {
+  transform-origin: center;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.initialLoad .bracketLeft {
+  transform: translateX(20px) scale(0.92);
+  opacity: 0;
+}
+
+.initialLoad .bracketRight {
+  transform: translateX(-20px) scale(0.92);
+  opacity: 0;
+}
+
+.entered .bracketLeft {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+}
+
+.entered .bracketRight {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+}
+
+/* Caule Inicial 🌱 */
+.sproutStem {
+  transform-origin: 79px 98px;
+  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s, opacity 0.5s ease 0.2s;
+}
+
+.initialLoad .sproutStem {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.entered .sproutStem {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Folhas Iniciais */
+.leafLeft {
+  transform-origin: 79px 66px;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s, opacity 0.4s ease 0.4s;
+}
+
+.leafRight {
+  transform-origin: 79px 56px;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s, opacity 0.4s ease 0.48s;
+}
+
+.initialLoad .leafLeft {
+  transform: scale(0) rotate(20deg);
+  opacity: 0;
+}
+
+.initialLoad .leafRight {
+  transform: scale(0) rotate(-20deg);
+  opacity: 0;
+}
+
+.entered .leafLeft,
+.entered .leafRight {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   FLORESCIMENTO: NOVAS FOLHAS E FLORES
+   ========================================================================== */
+
+/* Extensão do Caule para Cima ao Florescer */
+.stemExtension {
+  transform-origin: 79px 40px;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.bloomed .stemExtension {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Novas Folhas que Brotam mais acima */
+.extraLeafLeft {
+  transform-origin: 79px 38px;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s, opacity 0.5s ease 0.15s;
+  transform: scale(0) rotate(25deg);
+  opacity: 0;
+}
+
+.extraLeafRight {
+  transform-origin: 79px 30px;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s, opacity 0.5s ease 0.22s;
+  transform: scale(0) rotate(-25deg);
+  opacity: 0;
+}
+
+.bloomed .extraLeafLeft,
+.bloomed .extraLeafRight {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+/* Hastes Florais Laterais */
+.sideBranch {
+  transform-origin: 79px 36px;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s, opacity 0.4s ease 0.18s;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.bloomed .sideBranch {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Flores que Desabrocham no Topo e nas Hastes */
+.flowerTop {
+  transform-origin: 0 0;
+  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s, opacity 0.5s ease 0.28s;
+  transform: scale(0) rotate(-35deg);
+  opacity: 0;
+}
+
+.flowerSideLeft {
+  transform-origin: 0 0;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s, opacity 0.4s ease 0.35s;
+  transform: scale(0) rotate(40deg);
+  opacity: 0;
+}
+
+.flowerSideRight {
+  transform-origin: 0 0;
+  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s, opacity 0.4s ease 0.42s;
+  transform: scale(0) rotate(-40deg);
+  opacity: 0;
+}
+
+.bloomed .flowerTop,
+.bloomed .flowerSideLeft,
+.bloomed .flowerSideRight {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+}
+
+/* Partículas de Pólen e Brilhos Cintilantes */
+.pollenSparkles {
+  opacity: 0;
+  transition: opacity 0.6s ease 0.45s;
+}
+
+.bloomed .pollenSparkles {
+  opacity: 1;
+  animation: sparkleTwinkle 2.5s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================================================
+   LOOP DE RESPIRAÇÃO VITAL (IDLE) & IMPACTO DA REGA
+   ========================================================================== */
+.sproutGroup {
+  transform-origin: 79px 98px;
+}
+
+.sproutGroup.idleBreath {
+  animation: idleBreathing 4s ease-in-out infinite;
+}
+
+@keyframes idleBreathing {
+  0% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(0.99, 1.03) rotate(-1.5deg);
+  }
+
+  50% {
+    transform: scale(1, 1.01) rotate(0.4deg);
+  }
+
+  75% {
+    transform: scale(0.995, 1.035) rotate(1.5deg);
+  }
+
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+}
+
+.sproutGroup.wateringActive {
+  animation: sproutAbsorb 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+
+@keyframes sproutAbsorb {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  18% {
+    transform: scale(1.1, 0.92);
+  }
+
+  42% {
+    transform: scale(0.93, 1.2);
+  }
+
+  68% {
+    transform: scale(1.04, 0.97);
+  }
+
+  85% {
+    transform: scale(0.99, 1.02);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
+}

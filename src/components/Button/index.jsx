@@ -1,7 +1,7 @@
 import styles from './styles.module.css';
 
 /**
- * Componente Button reutilizável do System Design Germina Code
+ * Componente Button reutilizável do design system do site
  * @param {'primary' | 'dark' | 'broto' | 'outline' | 'outlineDark' | 'ghost'} variant
  * @param {'sm' | 'md' | 'lg'} size
  */

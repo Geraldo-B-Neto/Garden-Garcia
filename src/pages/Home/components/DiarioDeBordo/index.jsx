@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import SectionContainer from '../../../../components/SectionContainer';
 import { postsData } from '../../../../data/postsData';
+import { siteInfo } from '../../../../data/siteInfo';
 import { playMotionLineSound } from '../../../../utils/soundEffects';
 import styles from './styles.module.css';
 
@@ -32,9 +33,9 @@ export default function DiarioDeBordo() {
       <SectionContainer>
         {/* Cabeçalho com Revelação Suave */}
         <div className={`${styles.headerRow} reveal`}>
-          <span className={styles.sectionTitle}>DIÁRIO DE BORDO</span>
-          <a href="#diario" className={styles.viewAllLink}>
-            VER TODOS <span>→</span>
+          <span className={styles.sectionTitle}>DICAS &amp; CURIOSIDADES</span>
+          <a href={siteInfo.instagramUrl} target="_blank" rel="noopener noreferrer" className={styles.viewAllLink}>
+            MAIS NO INSTAGRAM <span>↗</span>
           </a>
         </div>
 
@@ -48,7 +49,7 @@ export default function DiarioDeBordo() {
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && handleArticleClick(post.id)}
-              aria-label={`Ler artigo: ${post.title}`}
+              aria-label={`Ler dica: ${post.title}`}
             >
               <div className={styles.postMetaTop}>
                 <span className={`${styles.tag} ${getTagClass(post.tagVariant)}`}>

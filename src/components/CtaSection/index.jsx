@@ -1,8 +1,15 @@
-import SectionContainer from '../../../../components/SectionContainer';
-import devsImage from '../../../../assets/devs.png';
+import SectionContainer from '../SectionContainer';
+import plantioImage from '../../assets/garden/plantio-muda.jpg';
+import { siteInfo, whatsappLink } from '../../data/siteInfo';
 import styles from './styles.module.css';
 
-export default function CtaSection() {
+/**
+ * CTA oficial do site: "Transforme seu quintal em um jardim vivo."
+ * Usado no fim da Home e de cada página de serviço/produto.
+ * @param {string} whatsappMessage  mensagem pré-preenchida (padrão: a do site)
+ * @param {string} buttonLabel      texto do botão
+ */
+export default function CtaSection({ whatsappMessage, buttonLabel = 'PEDIR ORÇAMENTO' }) {
   return (
     <section id="contato" className={styles.section}>
       {/* 1. Anéis Concêntricos de Fundo (Marca d'água sutil) */}
@@ -99,19 +106,19 @@ export default function CtaSection() {
       <div className={`${styles.telemetryCard} reveal delay1`}>
         <div className={styles.telemetryHeader}>
           <span className={styles.livePulseDot} />
-          <span className={styles.telemetryTag}>GERMINA // DISPONIBILIDADE</span>
+          <span className={styles.telemetryTag}>GARDEN GARCIA // AGENDA</span>
         </div>
         <div className={styles.telemetryRow}>
           <span className={styles.telemetryKey}>STATUS :</span>
-          <span className={styles.telemetryValActive}>ACEITANDO NOVOS PROJETOS</span>
+          <span className={styles.telemetryValActive}>AGENDANDO VISITAS</span>
         </div>
         <div className={styles.telemetryRow}>
-          <span className={styles.telemetryKey}>EQUIPE :</span>
-          <span className={styles.telemetryVal}>DEV & DESIGN INTEGRADOS</span>
+          <span className={styles.telemetryKey}>SERVIÇOS :</span>
+          <span className={styles.telemetryVal}>PAISAGISMO & JARDINAGEM</span>
         </div>
         <div className={styles.telemetryRow}>
-          <span className={styles.telemetryKey}>SLOTS :</span>
-          <span className={styles.telemetryVal}>Q4 · 2026 / 2027</span>
+          <span className={styles.telemetryKey}>ÁREA :</span>
+          <span className={styles.telemetryVal}>{siteInfo.city.toUpperCase()} · {siteInfo.state} E REGIÃO</span>
         </div>
       </div>
 
@@ -120,35 +127,37 @@ export default function CtaSection() {
           {/* Título com Efeito Text Split Linha por Linha */}
           <h2 className={`${styles.title} splitText reveal`}>
             <span className="splitLine">
-              <span className="splitLineInner">FAÇA PARCERIA COM UM</span>
+              <span className="splitLineInner">TRANSFORME SEU</span>
             </span>
             <span className="splitLine">
-              <span className="splitLineInner">ESTÚDIO TÃO AMBICIOSO</span>
+              <span className="splitLineInner">QUINTAL EM UM</span>
             </span>
             <span className="splitLine">
-              <span className="splitLineInner">QUANTO VOCÊ.</span>
+              <span className="splitLineInner">JARDIM VIVO.</span>
             </span>
           </h2>
 
-          {/* Botão de Contato Técnico */}
+          {/* Botão de Contato pelo WhatsApp */}
           <div className={`${styles.actionsRow} reveal delay1`}>
             <a
-              href="mailto:contato@germinacode.com.br"
-              className={styles.contactButton}
-              aria-label="Entrar em contato com a Germina Code"
+              href={whatsappLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-oficial"
+              aria-label={`${buttonLabel} pelo WhatsApp da Garden Garcia`}
             >
-              CONTATO
+              {buttonLabel}
             </a>
           </div>
         </div>
 
-        {/* Imagem dos Devs Surgindo da Linha */}
+        {/* Foto em arco surgindo da linha */}
         <div className={`${styles.devsContainer} reveal delay2`}>
           <img
-            src={devsImage}
-            alt="Devs da Germina Code saindo da linha"
+            src={plantioImage}
+            alt="Mãos com luvas plantando uma muda na terra"
             className={styles.devsImage}
-            loading="eager"
+            loading="lazy"
           />
         </div>
       </SectionContainer>

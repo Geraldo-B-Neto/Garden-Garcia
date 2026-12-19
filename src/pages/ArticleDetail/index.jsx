@@ -48,7 +48,7 @@ export default function ArticleDetail({ articleId }) {
             onClick={handleBackToDiary}
             className={styles.backButton}
           >
-            ← VOLTAR AO DIÁRIO DE BORDO
+            ← VOLTAR ÀS DICAS
           </button>
 
           <div className={styles.navMetaRight}>
@@ -83,23 +83,15 @@ export default function ArticleDetail({ articleId }) {
               className={styles.heroMediaBox}
               style={{ backgroundColor: article.heroImage.accentColor }}
             >
-              <div className={styles.mediaOverlayBadge}>
+              {article.heroImage.image && (
+                <img src={article.heroImage.image} alt="" className={styles.coverImage} />
+              )}
+              <div className={`${styles.mediaOverlayBadge} ${styles.aboveImage}`}>
                 {article.heroImage.badge}
               </div>
-              <div className={styles.generativeIllustration}>
-                <svg viewBox="0 0 600 240" fill="none" className={styles.blueprintSvg}>
-                  <line x1="40" y1="120" x2="560" y2="120" stroke="#14201A" strokeWidth="1.5" strokeDasharray="4 6" opacity="0.4" />
-                  <circle cx="120" cy="120" r="38" stroke="#14201A" strokeWidth="2" fill="rgba(246, 244, 238, 0.4)" />
-                  <circle cx="300" cy="120" r="54" stroke="#14201A" strokeWidth="2.5" fill="rgba(200, 232, 107, 0.35)" />
-                  <circle cx="480" cy="120" r="38" stroke="#14201A" strokeWidth="2" fill="rgba(246, 244, 238, 0.4)" />
-                  <path d="M158 120 L246 120" stroke="#14201A" strokeWidth="2" markerEnd="url(#arrow)" />
-                  <path d="M354 120 L442 120" stroke="#14201A" strokeWidth="2" />
-                  <text x="120" y="125" textAnchor="middle" fill="#14201A" fontFamily="monospace" fontSize="12">01_SEED</text>
-                  <text x="300" y="125" textAnchor="middle" fill="#14201A" fontFamily="monospace" fontSize="13" fontWeight="bold">02_GROWTH</text>
-                  <text x="480" y="125" textAnchor="middle" fill="#14201A" fontFamily="monospace" fontSize="12">03_FRUIT</text>
-                </svg>
-              </div>
-              <span className={styles.mediaTitleLabel}>[{article.heroImage.title}]</span>
+              <span className={`${styles.mediaTitleLabel} ${styles.aboveImage} ${article.heroImage.image ? styles.imageChip : ''}`}>
+                {article.heroImage.title}
+              </span>
             </div>
             <figcaption className={styles.figureCaption}>
               {article.heroImage.caption}
@@ -130,7 +122,7 @@ export default function ArticleDetail({ articleId }) {
               {section.quote && (
                 <blockquote className={styles.pullQuote}>
                   <p className={styles.quoteText}>“{section.quote}”</p>
-                  <cite className={styles.quoteCite}>// NOTA DE ENGENHARIA & DESIGN</cite>
+                  <cite className={styles.quoteCite}>// DICA DO JARDINEIRO</cite>
                 </blockquote>
               )}
 
@@ -141,11 +133,12 @@ export default function ArticleDetail({ articleId }) {
                     <figure key={iIndex} className={styles.subFigure}>
                       <div
                         className={styles.diptychMediaBox}
-                        style={{ backgroundColor: item.accentColor }}
+                        style={{ backgroundColor: item.accentColor, position: 'relative', overflow: 'hidden' }}
                       >
-                        <span className={styles.subMediaBadge}>{item.badge}</span>
-                        <div className={styles.subIllustration}>
-                          <span className={styles.subItemTitle}>[{item.title}]</span>
+                        {item.image && <img src={item.image} alt="" className={styles.coverImage} />}
+                        <span className={`${styles.subMediaBadge} ${styles.aboveImage} ${item.image ? styles.imageChip : ''}`}>{item.badge}</span>
+                        <div className={`${styles.subIllustration} ${styles.aboveImage}`}>
+                          <span className={`${styles.subItemTitle} ${item.image ? styles.imageChip : ''}`}>{item.title}</span>
                         </div>
                       </div>
                       <figcaption className={styles.subCaption}>{item.caption}</figcaption>
@@ -161,11 +154,12 @@ export default function ArticleDetail({ articleId }) {
                     <figure key={iIndex} className={styles.offsetFigure}>
                       <div
                         className={styles.offsetMediaBox}
-                        style={{ backgroundColor: item.accentColor }}
+                        style={{ backgroundColor: item.accentColor, position: 'relative', overflow: 'hidden' }}
                       >
-                        <span className={styles.offsetBadge}>{item.badge}</span>
-                        <div className={styles.offsetInnerContent}>
-                          <span className={styles.offsetTitle}>[{item.title}]</span>
+                        {item.image && <img src={item.image} alt="" className={styles.coverImage} />}
+                        <span className={`${styles.offsetBadge} ${styles.aboveImage} ${item.image ? styles.imageChip : ''}`}>{item.badge}</span>
+                        <div className={`${styles.offsetInnerContent} ${styles.aboveImage}`}>
+                          <span className={`${styles.offsetTitle} ${item.image ? styles.imageChip : ''}`}>{item.title}</span>
                         </div>
                       </div>
                       <figcaption className={styles.subCaption}>{item.caption}</figcaption>
@@ -184,7 +178,7 @@ export default function ArticleDetail({ articleId }) {
                         style={{ backgroundColor: item.accentColor }}
                       >
                         <span className={styles.triptychBadge}>{item.badge}</span>
-                        <span className={styles.triptychTitle}>[{item.title}]</span>
+                        <span className={styles.triptychTitle}>{item.title}</span>
                       </div>
                       <figcaption className={styles.subCaption}>{item.caption}</figcaption>
                     </figure>
@@ -192,27 +186,22 @@ export default function ArticleDetail({ articleId }) {
                 </div>
               )}
 
-              {/* Disposição 4: Technical Box (Inspeção Técnica / Terminal de Métricas) */}
+              {/* Disposição 4: Ficha de Cuidados (resumo em cartão escuro) */}
               {section.mediaLayout === 'technical-box' && section.mediaItems && (
                 <div className={styles.technicalBoxContainer}>
                   {section.mediaItems.map((item, iIndex) => (
                     <div key={iIndex} className={styles.terminalBox}>
                       <div className={styles.terminalHeader}>
-                        <div className={styles.terminalDots}>
-                          <span className={styles.dot} />
-                          <span className={styles.dot} />
-                          <span className={styles.dot} />
-                        </div>
                         <span className={styles.terminalTitle}>{item.badge}</span>
-                        <span className={styles.terminalStatus}>[ONLINE · 60 FPS]</span>
+                        <span className={styles.terminalStatus}>GARDEN GARCIA</span>
                       </div>
                       <div className={styles.terminalBody}>
                         <div className={styles.terminalCodeLine}>
-                          <span className={styles.prompt}>germina@core:~$</span>
-                          <span className={styles.command}>run --inspect --metrics "{item.title}"</span>
+                          <span className={styles.prompt}>🌿</span>
+                          <span className={styles.command}>{item.title}</span>
                         </div>
                         <div className={styles.terminalOutput}>
-                          &gt; {item.caption}
+                          {item.caption}
                         </div>
                       </div>
                     </div>
@@ -233,7 +222,7 @@ export default function ArticleDetail({ articleId }) {
           {article.externalLink && (
             <div className={styles.externalMediaCard}>
               <div className={styles.externalMediaMeta}>
-                <span className={styles.externalMediaBadge}>DOCUMENTAÇÃO ASSOCIADA</span>
+                <span className={styles.externalMediaBadge}>CONTINUE ACOMPANHANDO</span>
                 <span className={styles.externalMediaSource}>// {article.externalLink.sourceType}</span>
               </div>
 
@@ -243,7 +232,7 @@ export default function ArticleDetail({ articleId }) {
                     {article.externalLink.label}
                   </h3>
                   <p className={styles.externalMediaDesc}>
-                    Acesse o documento original, repositório de testes ou publicação oficial deste estudo de caso.
+                    Veja vídeos, antes e depois e mais dicas de jardinagem no nosso perfil.
                   </p>
                 </div>
 
@@ -254,7 +243,7 @@ export default function ArticleDetail({ articleId }) {
                   className={styles.externalMediaButton}
                   aria-label={`Acessar link externo: ${article.externalLink.label}`}
                 >
-                  <span>ACESSAR MATÉRIA COMPLETA</span>
+                  <span>ABRIR</span>
                   <span className={styles.extIcon}>↗</span>
                 </a>
               </div>
@@ -268,7 +257,7 @@ export default function ArticleDetail({ articleId }) {
               onClick={() => handleNavigateToArticle(prevArticle.id)}
               className={styles.paginationButton}
             >
-              <span className={styles.paginationLabel}>← ARTIGO ANTERIOR</span>
+              <span className={styles.paginationLabel}>← DICA ANTERIOR</span>
               <span className={styles.paginationTitle}>{prevArticle.title}</span>
             </button>
 
@@ -277,7 +266,7 @@ export default function ArticleDetail({ articleId }) {
               onClick={() => handleNavigateToArticle(nextArticle.id)}
               className={`${styles.paginationButton} ${styles.paginationNext}`}
             >
-              <span className={styles.paginationLabel}>PRÓXIMO ARTIGO →</span>
+              <span className={styles.paginationLabel}>PRÓXIMA DICA →</span>
               <span className={styles.paginationTitle}>{nextArticle.title}</span>
             </button>
           </div>
@@ -288,7 +277,7 @@ export default function ArticleDetail({ articleId }) {
               onClick={handleBackToDiary}
               className={styles.returnButton}
             >
-              VOLTAR AO DIÁRIO DE BORDO
+              VOLTAR ÀS DICAS
             </button>
           </div>
         </footer>

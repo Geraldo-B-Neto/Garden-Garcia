@@ -6,10 +6,36 @@
   overflow: hidden;
 }
 
+.headerGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
 .headerRow {
   position: relative;
-  margin-bottom: 4rem;
   max-width: 850px;
+}
+
+.headerHint {
+  margin-top: 1.5rem;
+  max-width: 420px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(246, 244, 238, 0.72);
+}
+
+.brotoSlot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.broto {
+  --dome-width: min(440px, 40vw);
 }
 
 .eyebrow {
@@ -45,22 +71,6 @@
    ========================================================================== */
 
 /* 1. Ramo Principal Verde #C8E86B Sobreposto ao Título */
-.leafIllustration {
-  position: absolute;
-  top: -10px;
-  left: 280px;
-  width: 280px;
-  height: 380px;
-  pointer-events: none;
-  z-index: 1;
-  transition: transform 0.15s ease-out;
-}
-
-.leafSvg {
-  width: 100%;
-  height: 100%;
-}
-
 /* 2. Ramo Secundário à Esquerda (Contra-movimento Parallax) */
 .leafSecondary {
   position: absolute;
@@ -215,6 +225,18 @@
   .stagesGrid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .headerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .brotoSlot {
+    justify-content: center;
+  }
+
+  .broto {
+    --dome-width: min(440px, 86vw);
+  }
 }
 
 /* Regras Responsivas Mobile com Elementos Parallax Alinhados Verticalmente */
@@ -223,19 +245,10 @@
     padding: 4.5rem 0 5.5rem 0;
   }
 
-  .headerRow {
+  .headerGrid {
     margin-bottom: 3rem;
   }
 
-  /* Ilustração do Ramo no Topo alinhada verticalmente */
-  .leafIllustration {
-    left: auto;
-    right: 0.5rem;
-    top: 15px;
-    width: 180px;
-    height: 260px;
-    opacity: 0.75;
-  }
 
   /* Ramo Secundário alinhado no fluxo vertical da coluna */
   .leafSecondary {
@@ -259,8 +272,9 @@
   }
 
   /* Coordenadas e Linhas Técnicas Verticais no Mobile (writing-mode vertical) */
+  /* No mobile o texto ocupa a largura toda: as coordenadas sairiam por cima dele */
   .techCoords {
-    display: flex;
+    display: none;
     flex-direction: column;
     writing-mode: vertical-rl;
     text-orientation: mixed;

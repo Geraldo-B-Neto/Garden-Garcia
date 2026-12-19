@@ -4,6 +4,19 @@ import Button from '../Button';
 import { isMuted, toggleAudioMute, playSproutPopSound } from '../../utils/soundEffects';
 import styles from './styles.module.css';
 
+const NAV_ITEMS = [
+  { href: '#hero', label: 'Início' },
+  { href: '#servicos', label: 'Serviços & Produtos' },
+  { href: '#/catalogo', label: 'Catálogo' },
+  { href: '#metodologia', label: 'Como Trabalhamos' },
+  { href: '#avaliacoes', label: 'Avaliações' },
+  { href: '#loja', label: 'Visite a Loja' },
+  { href: '#calendario', label: 'Calendário do Jardim' },
+  { href: '#diario', label: 'Dicas & Curiosidades' },
+  { href: '#faq', label: 'Perguntas Frequentes' },
+  { href: '#/contato', label: 'Contato' },
+];
+
 export default function Header() {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [muted, setMuted] = useState(isMuted());
@@ -23,25 +36,25 @@ export default function Header() {
     <header className={styles.headerWrapper}>
       <SectionContainer>
         <div className={styles.topBar}>
-          {/* Logotipo fiel: {🌱} germinacode */}
-          <a href="#" className={styles.logoLink} aria-label="Germina Code - Página Inicial">
-            <svg viewBox="0 0 200 42" fill="none" className={styles.logoSvg}>
-              {/* Chave Esquerda { */}
-              <path d="M12 8 C6 8 5 12 5 17 C5 20 2 21 0 21 C2 21 5 22 5 25 C5 30 6 34 12 34"
-                    stroke="#14201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+          {/* Logotipo: broto entre folhas + gardengarcia */}
+          <a href="#" className={styles.logoLink} aria-label="Garden Garcia - Página Inicial">
+            <svg viewBox="0 0 212 42" fill="none" className={styles.logoSvg}>
+              {/* Folha Esquerda */}
+              <path d="M17 36 C8 34 3 27 2 12 C10 15 15 23 17 36 Z"
+                    stroke="#14201A" strokeWidth="2.2" strokeLinejoin="round"/>
 
               {/* Broto Central 🌱 */}
-              <path d="M21 34 C21 26 21 20 21 14" stroke="#256B42" strokeWidth="2.4" strokeLinecap="round"/>
+              <path d="M21 36 C21 28 21 22 21 14" stroke="#256B42" strokeWidth="2.4" strokeLinecap="round"/>
               <path d="M21 20 C21 20 27.5 19 29 13.5 C29 9 23.5 11 21 15 Z" fill="#256B42"/>
               <path d="M21 23 C21 23 15.5 23 14 18.5 C14 15 18 16.5 21 19 Z" fill="#256B42"/>
 
-              {/* Chave Direita } */}
-              <path d="M30 8 C36 8 37 12 37 17 C37 20 40 21 42 21 C40 21 37 22 37 25 C37 30 36 34 30 34"
-                    stroke="#14201A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+              {/* Folha Direita */}
+              <path d="M25 36 C34 34 39 27 40 12 C32 15 27 23 25 36 Z"
+                    stroke="#14201A" strokeWidth="2.2" strokeLinejoin="round"/>
 
-              {/* Texto: germinacode em Space Grotesk */}
-              <text x="52" y="27" fill="#14201A" fontFamily="'Space Grotesk', sans-serif" fontSize="22" fontWeight="500" letterSpacing="-0.03em">
-                germinacode
+              {/* Texto: gardengarcia em Space Grotesk */}
+              <text x="50" y="27" fill="#14201A" fontFamily="'Space Grotesk', sans-serif" fontSize="22" fontWeight="500" letterSpacing="-0.03em">
+                garden<tspan fill="#256B42">garcia</tspan>
               </text>
             </svg>
           </a>
@@ -52,8 +65,8 @@ export default function Header() {
               type="button"
               className={styles.soundButton}
               onClick={handleToggleSound}
-              title={muted ? "Ativar Áudio & Trilhas Ambientais" : "Mutar Efeitos Sonoros"}
-              aria-label={muted ? "Ativar Som" : "Desativar Som"}
+              title={muted ? "Ativar efeitos sonoros" : "Desativar efeitos sonoros"}
+              aria-label={muted ? "Ativar efeitos sonoros" : "Desativar efeitos sonoros"}
             >
               <span className={styles.soundBars} aria-hidden="true">
                 <span className={`${styles.eqBar} ${styles.eqBar1} ${muted ? styles.eqBarMuted : ''}`} />
@@ -88,7 +101,7 @@ export default function Header() {
       <nav className={`${styles.navDrawer} ${isNavOpen ? styles.open : ''}`}>
         <div className={styles.drawerHeader}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-semente)' }}>
-            GERMINA_MENU.SYS
+            MENU · GARDEN GARCIA
           </span>
           <button className={styles.drawerClose} onClick={closeNav} aria-label="Fechar Menu">
             ✕
@@ -96,44 +109,22 @@ export default function Header() {
         </div>
 
         <ul className={styles.navList}>
-          <li>
-            <a href="#hero" className={styles.navItem} onClick={closeNav}>
-              <span>01. Início</span>
-              <span>→</span>
-            </a>
-          </li>
-          <li>
-            <a href="#projetos" className={styles.navItem} onClick={closeNav}>
-              <span>02. Trabalhos</span>
-              <span>→</span>
-            </a>
-          </li>
-          <li>
-            <a href="#metodologia" className={styles.navItem} onClick={closeNav}>
-              <span>03. Metodologia</span>
-              <span>→</span>
-            </a>
-          </li>
-          <li>
-            <a href="#diario" className={styles.navItem} onClick={closeNav}>
-              <span>04. Diário de Bordo</span>
-              <span>→</span>
-            </a>
-          </li>
-          <li>
-            <a href="#contato" className={styles.navItem} onClick={closeNav}>
-              <span>05. Contato</span>
-              <span>→</span>
-            </a>
-          </li>
+          {NAV_ITEMS.map((item, i) => (
+            <li key={item.href}>
+              <a href={item.href} className={styles.navItem} onClick={closeNav}>
+                <span>{String(i + 1).padStart(2, '0')}. {item.label}</span>
+                <span>→</span>
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className={styles.drawerFooter}>
           <p style={{ marginBottom: '1.25rem', color: 'var(--color-papel)', lineHeight: '1.5' }}>
-            Pronto para transformar sua ideia em um software sustentável e escalável?
+            Pronto para transformar seu quintal em um jardim bonito e bem cuidado?
           </p>
           <Button variant="primary" as="a" href="#contato" onClick={closeNav}>
-            Iniciar Projeto
+            Pedir Orçamento
           </Button>
         </div>
       </nav>

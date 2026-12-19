@@ -35,16 +35,21 @@
 
 /* Variantes */
 /* Semente vibrante (fundo verde-limão da identidade) */
+/* Mesmo visual do CTA oficial (.cta-oficial em globals.css) */
 .primary {
   background-color: var(--color-semente);
   color: var(--color-tinta);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(200, 232, 107, 0.25);
 }
 
 .primary:hover {
-  background-color: #d6f27e;
+  background-color: #d8f578;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(200, 232, 107, 0.4);
+  box-shadow: 0 8px 28px rgba(200, 232, 107, 0.45);
 }
 
 .primary:active {

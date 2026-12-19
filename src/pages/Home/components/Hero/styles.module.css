@@ -1,39 +1,40 @@
+/* A Hero ocupa exatamente a altura visível da tela, descontando o header.
+   O texto mantém o tamanho natural e a foto ocupa o espaço que sobra. */
 .heroSection {
+  --header-h: 108px;
   background-color: var(--color-papel);
   position: relative;
-  overflow: hidden;
-  padding-top: 1.5rem;
-  padding-bottom: 0;
+  display: flex;
+  height: calc(100vh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+  min-height: 520px;
+  padding: 0.5rem 0 1.5rem 0;
+}
+
+.heroInner {
   display: flex;
   flex-direction: column;
-}
-
-/* Controle de Visibilidade Responsiva */
-.desktopOnly {
-  display: block;
-}
-
-.mobileOnly {
-  display: none;
+  width: 100%;
+  min-height: 0;
 }
 
 /* ==========================================================================
-   ENTRADA SUAVE EM CASCATA DE CIMA PARA BAIXO (HERO STAGGER ENTRANCE)
+   BLOCO SUPERIOR: MANIFESTO + SERVIÇOS + BOTÕES
    ========================================================================== */
 .heroTopArea {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 3.5rem;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 3rem;
+  flex-shrink: 0;
+  margin-bottom: clamp(1rem, 3.5vh, 2.5rem);
   opacity: 0;
   transform: translateY(-20px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
     transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
-  will-change: opacity, transform;
 }
 
-.heroTopArea.entered {
+.entered .heroTopArea {
   opacity: 1;
   transform: translateY(0);
 }
@@ -41,605 +42,232 @@
 .manifestoBlock {
   font-family: var(--font-primary);
   font-weight: 500;
-  font-size: clamp(1.35rem, 2.7vw, 2.2rem);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, min(4.4vw, 7vh), 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   color: var(--color-tinta);
   text-transform: uppercase;
-  max-width: 620px;
 }
 
 .manifestoPara {
-  margin-bottom: 1.5rem;
+  display: block;
 }
 
-.manifestoPara:last-child {
-  margin-bottom: 0;
+.manifestoAccent {
+  color: var(--color-broto);
+  margin-top: 0.5rem;
+}
+
+.asideBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-end;
+  text-align: right;
 }
 
 .servicesBlock {
   font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 1vw, 0.85rem);
-  line-height: 1.5;
+  font-size: clamp(0.72rem, 0.95vw, 0.82rem);
+  line-height: 1.6;
   letter-spacing: 0.06em;
   color: var(--color-tinta);
-  text-transform: uppercase;
-  text-align: right;
-  white-space: pre-line;
-  padding-top: 0.35rem;
+  max-width: 360px;
 }
 
-/* ==========================================================================
-   PALCO DO DOMO E ANIMAÇÕES DO BROTO
-   ========================================================================== */
-.domeStage {
-  position: relative;
+.ctaRow {
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  width: 100%;
-  margin-top: 1rem;
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s,
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
-  will-change: opacity, transform;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
 }
 
-.domeStage.entered {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* O Grande Semicírculo Verde Semente */
-.dome {
-  width: min(740px, 88vw);
-  height: calc(min(740px, 88vw) / 2);
-  background-color: var(--color-semente);
-  border-top-left-radius: 9999px;
-  border-top-right-radius: 9999px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-  box-shadow: 0 16px 48px rgba(200, 232, 107, 0.28);
-  transition: background-color 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
-}
-
-/* Efeito Glow no Domo ao Regar */
-.dome.domeGlow {
-  animation: domePulse 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes domePulse {
-  0% {
-    filter: brightness(1);
-    box-shadow: 0 16px 48px rgba(200, 232, 107, 0.28);
-  }
-
-  30% {
-    filter: brightness(1.08);
-    background-color: #d6f779;
-    box-shadow: 0 24px 64px rgba(200, 232, 107, 0.6);
-  }
-
-  100% {
-    filter: brightness(1);
-    background-color: var(--color-semente);
-    box-shadow: 0 16px 48px rgba(200, 232, 107, 0.28);
-  }
-}
-
-/* Botão Interativo: REGAR O BROTO */
-.waterBadge {
-  position: absolute;
-  top: 1%;
-  right: 11%;
-  background-color: var(--color-tinta);
-  color: var(--color-papel);
-  font-family: var(--font-mono);
-  font-size: clamp(0.65rem, 0.85vw, 0.75rem);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(20, 32, 26, 0.25);
+.btnPrimary,
+.btnOutline {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: all var(--transition-normal);
-  z-index: 15;
-  user-select: none;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-weight: var(--font-weight-medium);
+  font-size: 0.98rem;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
-.waterBadge:hover {
-  background-color: var(--color-broto);
-  transform: translateY(-2px) scale(1.03);
+.btnPrimary {
+  background-color: var(--color-tinta);
+  color: var(--color-papel);
 }
 
-.waterBadge:active {
-  transform: translateY(0) scale(0.96);
+.btnOutline {
+  border: 1px solid var(--color-tinta);
+  color: var(--color-tinta);
 }
 
-/* ==========================================================================
-   CHUVA DE GOTAS EM SVG AO REGAR
-   ========================================================================== */
-.dropStream {
-  position: absolute;
-  top: 18%;
-  right: 16%;
-  pointer-events: none;
-  z-index: 12;
+.btnPrimary:hover,
+.btnOutline:hover {
+  transform: translateY(-2px);
 }
 
-.dropTrack1 {
-  animation: dropTravel1 0.52s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
-}
-
-.dropTrack2 {
-  animation: dropTravel2 0.58s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0.08s forwards;
-  opacity: 0;
-}
-
-.dropTrack3 {
-  animation: dropTravel3 0.64s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0.16s forwards;
-  opacity: 0;
-}
-
-@keyframes dropTravel1 {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.6);
-  }
-
-  25% {
-    opacity: 1;
-    transform: translate(-35px, 25px) scale(1.1);
-  }
-
-  75% {
-    opacity: 1;
-    transform: translate(-120px, 80px) scale(1.2);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-155px, 102px) scale(0.3);
-  }
-}
-
-@keyframes dropTravel2 {
-  0% {
-    opacity: 0;
-    transform: translate(10px, -5px) scale(0.5);
-  }
-
-  25% {
-    opacity: 0.9;
-    transform: translate(-25px, 20px) scale(0.9);
-  }
-
-  75% {
-    opacity: 0.9;
-    transform: translate(-110px, 75px) scale(1);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-145px, 98px) scale(0.3);
-  }
-}
-
-@keyframes dropTravel3 {
-  0% {
-    opacity: 0;
-    transform: translate(20px, -10px) scale(0.4);
-  }
-
-  25% {
-    opacity: 0.85;
-    transform: translate(-15px, 18px) scale(0.8);
-  }
-
-  75% {
-    opacity: 0.85;
-    transform: translate(-100px, 70px) scale(0.9);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-135px, 92px) scale(0.2);
-  }
-}
-
-.splashRing {
-  position: absolute;
-  top: 48%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 11;
-  animation: splashExpand 0.65s ease-out 0.44s forwards;
-  opacity: 0;
-}
-
-@keyframes splashExpand {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.2);
-  }
-
-  35% {
-    opacity: 0.85;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(2.4);
-  }
+.btnOutline:hover {
+  background-color: var(--color-semente);
+  border-color: var(--color-semente);
 }
 
 /* ==========================================================================
-   SÍMBOLO CENTRAL: BROTO, FOLHAS EXTRAS E FLORES QUE DESABROCHAM
+   FOTO EM DESTAQUE
    ========================================================================== */
-.symbolContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateY(6%);
+.photoStage {
   position: relative;
-  z-index: 5;
-}
-
-.domeSvg {
-  width: min(290px, 38vw);
-  height: auto;
-  overflow: visible;
-}
-
-/* Chaves { } */
-.bracketLeft,
-.bracketRight {
-  transform-origin: center;
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
-}
-
-.initialLoad .bracketLeft {
-  transform: translateX(20px) scale(0.92);
+  flex: 1 1 auto;
+  min-height: 160px;
+  border-radius: 32px;
+  overflow: hidden;
+  background-color: var(--color-etapa-crescimento);
   opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
 }
 
-.initialLoad .bracketRight {
-  transform: translateX(-20px) scale(0.92);
-  opacity: 0;
-}
-
-.entered .bracketLeft {
-  transform: translateX(0) scale(1);
+.entered .photoStage {
   opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-.entered .bracketRight {
-  transform: translateX(0) scale(1);
-  opacity: 1;
+.photo {
+  position: absolute;
+  top: -6%;
+  left: 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 72%;
+  will-change: transform;
 }
 
-/* Caule Inicial 🌱 */
-.sproutStem {
-  transform-origin: 79px 98px;
-  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s, opacity 0.5s ease 0.2s;
+/* Escurece só a base, para as etiquetas ficarem legíveis */
+.photoShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 32, 26, 0.45) 0%, rgba(20, 32, 26, 0) 35%);
+  pointer-events: none;
 }
 
-.initialLoad .sproutStem {
-  transform: scaleY(0);
-  opacity: 0;
-}
-
-.entered .sproutStem {
-  transform: scaleY(1);
-  opacity: 1;
-}
-
-/* Folhas Iniciais */
-.leafLeft {
-  transform-origin: 79px 66px;
-  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s, opacity 0.4s ease 0.4s;
-}
-
-.leafRight {
-  transform-origin: 79px 56px;
-  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s, opacity 0.4s ease 0.48s;
-}
-
-.initialLoad .leafLeft {
-  transform: scale(0) rotate(20deg);
-  opacity: 0;
-}
-
-.initialLoad .leafRight {
-  transform: scale(0) rotate(-20deg);
-  opacity: 0;
-}
-
-.entered .leafLeft,
-.entered .leafRight {
-  transform: scale(1) rotate(0deg);
-  opacity: 1;
-}
-
-/* ==========================================================================
-   FLORESCIMENTO: NOVAS FOLHAS E FLORES
-   ========================================================================== */
-
-/* Extensão do Caule para Cima ao Florescer */
-.stemExtension {
-  transform-origin: 79px 40px;
-  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform: scaleY(0);
-  opacity: 0;
-}
-
-.bloomed .stemExtension {
-  transform: scaleY(1);
-  opacity: 1;
-}
-
-/* Novas Folhas que Brotam mais acima */
-.extraLeafLeft {
-  transform-origin: 79px 38px;
-  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s, opacity 0.5s ease 0.15s;
-  transform: scale(0) rotate(25deg);
-  opacity: 0;
-}
-
-.extraLeafRight {
-  transform-origin: 79px 30px;
-  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.22s, opacity 0.5s ease 0.22s;
-  transform: scale(0) rotate(-25deg);
-  opacity: 0;
-}
-
-.bloomed .extraLeafLeft,
-.bloomed .extraLeafRight {
-  transform: scale(1) rotate(0deg);
-  opacity: 1;
-}
-
-/* Hastes Florais Laterais */
-.sideBranch {
-  transform-origin: 79px 36px;
-  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s, opacity 0.4s ease 0.18s;
-  transform: scale(0);
-  opacity: 0;
-}
-
-.bloomed .sideBranch {
-  transform: scale(1);
-  opacity: 1;
-}
-
-/* Flores que Desabrocham no Topo e nas Hastes */
-.flowerTop {
-  transform-origin: 0 0;
-  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s, opacity 0.5s ease 0.28s;
-  transform: scale(0) rotate(-35deg);
-  opacity: 0;
-}
-
-.flowerSideLeft {
-  transform-origin: 0 0;
-  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s, opacity 0.4s ease 0.35s;
-  transform: scale(0) rotate(40deg);
-  opacity: 0;
-}
-
-.flowerSideRight {
-  transform-origin: 0 0;
-  transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s, opacity 0.4s ease 0.42s;
-  transform: scale(0) rotate(-40deg);
-  opacity: 0;
-}
-
-.bloomed .flowerTop,
-.bloomed .flowerSideLeft,
-.bloomed .flowerSideRight {
-  transform: scale(1) rotate(0deg);
-  opacity: 1;
-}
-
-/* Partículas de Pólen e Brilhos Cintilantes */
-.pollenSparkles {
-  opacity: 0;
-  transition: opacity 0.6s ease 0.45s;
-}
-
-.bloomed .pollenSparkles {
-  opacity: 1;
-  animation: sparkleTwinkle 2.5s ease-in-out infinite;
-}
-
-@keyframes sparkleTwinkle {
-
-  0%,
-  100% {
-    opacity: 0.6;
-    transform: scale(0.95);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-/* ==========================================================================
-   LOOP DE RESPIRAÇÃO VITAL (IDLE) & IMPACTO DA REGA
-   ========================================================================== */
-.sproutGroup {
-  transform-origin: 79px 98px;
-}
-
-.sproutGroup.idleBreath {
-  animation: idleBreathing 4s ease-in-out infinite;
-}
-
-@keyframes idleBreathing {
-  0% {
-    transform: scale(1, 1) rotate(0deg);
-  }
-
-  25% {
-    transform: scale(0.99, 1.03) rotate(-1.5deg);
-  }
-
-  50% {
-    transform: scale(1, 1.01) rotate(0.4deg);
-  }
-
-  75% {
-    transform: scale(0.995, 1.035) rotate(1.5deg);
-  }
-
-  100% {
-    transform: scale(1, 1) rotate(0deg);
-  }
-}
-
-.sproutGroup.wateringActive {
-  animation: sproutAbsorb 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
-}
-
-@keyframes sproutAbsorb {
-  0% {
-    transform: scale(1, 1);
-  }
-
-  18% {
-    transform: scale(1.1, 0.92);
-  }
-
-  42% {
-    transform: scale(0.93, 1.2);
-  }
-
-  68% {
-    transform: scale(1.04, 0.97);
-  }
-
-  85% {
-    transform: scale(0.99, 1.02);
-  }
-
-  100% {
-    transform: scale(1, 1);
-  }
-}
-
-/* Rodapé do Hero (Alinhado com a base do domo) */
 .bottomInfoRow {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  position: absolute;
-  bottom: 0.75rem;
-  left: 0;
-  right: 0;
-  pointer-events: none;
+  gap: 1rem;
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.48s,
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.48s;
-  will-change: opacity, transform;
+  transform: translateY(12px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
 }
 
-.bottomInfoRow.entered {
+.entered .bottomInfoRow {
   opacity: 1;
   transform: translateY(0);
 }
 
-.cornerLeft,
-.cornerRight {
+.infoChip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background-color: rgba(246, 244, 238, 0.94);
+  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
   font-size: clamp(0.72rem, 0.95vw, 0.82rem);
-  line-height: 1.45;
   letter-spacing: 0.04em;
   color: var(--color-tinta);
-  text-transform: uppercase;
-  pointer-events: auto;
+  transition: background-color var(--transition-fast);
 }
 
-.cornerLeft {
-  text-align: left;
+a.infoChip:hover {
+  background-color: var(--color-semente);
 }
 
-.cornerRight {
+.infoChipRight {
   text-align: right;
 }
 
-.cornerLink {
-  color: inherit;
-  text-decoration: none;
-  transition: color var(--transition-fast);
+.infoKey {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--color-tinta-light);
 }
 
-.cornerLink:hover {
-  color: var(--color-broto);
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transform: none !important;
+  }
 }
 
-/* Divisor de rodapé do Hero */
-.heroDivider {
-  width: 100%;
-  height: 1px;
-  background-color: rgba(20, 32, 26, 0.1);
-  margin-top: 0;
-}
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 900px) {
+  .heroTopArea {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 
-/* Regras Responsivas para Mobile */
-@media (max-width: 768px) {
-  .desktopOnly {
+  .asideBlock {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ctaRow {
+    justify-content: flex-start;
+  }
+
+  .desktopBreak {
     display: none;
   }
+}
 
-  .mobileOnly {
-    display: block;
-  }
-
+@media (max-width: 768px) {
   .heroSection {
-    padding-top: 1rem;
+    --header-h: 88px;
   }
+}
 
-  .heroTopArea {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 2.25rem;
+@media (max-width: 560px) {
+  .heroSection {
+    min-height: 480px;
+    padding: 0.25rem 0 1rem 0;
   }
 
   .manifestoBlock {
-    font-size: clamp(1.15rem, 5vw, 1.6rem);
-    line-height: 1.25;
-    max-width: 65%;
+    font-size: clamp(1.75rem, 9vw, 2.4rem);
   }
 
-  .manifestoPara {
-    margin-bottom: 1.25rem;
+  .ctaRow {
+    width: 100%;
   }
 
-  .servicesBlock {
-    font-size: clamp(0.6rem, 2.3vw, 0.75rem);
-    line-height: 1.4;
-    letter-spacing: 0.05em;
-    text-align: right;
-    padding-top: 0.15rem;
-    max-width: 35%;
+  .btnPrimary,
+  .btnOutline {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .photoStage {
+    border-radius: 24px;
   }
 
   .bottomInfoRow {
-    display: none;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  .infoChip {
+    padding: 0.55rem 0.75rem;
   }
 }

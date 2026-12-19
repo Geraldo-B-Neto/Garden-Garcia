@@ -1,15 +1,11 @@
 /**
- * Sistema de Áudio Procedural e Efeitos Sonoros Ambientais (Web Audio API)
- * Gera trilhas sonoras e micro-efeitos orgânicos em tempo real sem dependências externas.
+ * Sistema de Áudio Procedural e Efeitos Sonoros (Web Audio API)
+ * Gera micro-efeitos orgânicos de interação em tempo real sem dependências externas.
  */
 
 let audioCtx = null;
 let masterGain = null;
-let ambientGain = null;
 let isAudioMuted = false;
-let isAmbientPlaying = false;
-let ambientNodes = [];
-let chimeIntervalId = null;
 let lastRustleTime = 0;
 
 // Inicializa ou recupera o contexto de áudio garantindo compliance com autoplay do navegador
@@ -24,10 +20,6 @@ export function getAudioContext() {
     masterGain = audioCtx.createGain();
     masterGain.gain.setValueAtTime(0.32, audioCtx.currentTime); // Volume mestre
     masterGain.connect(audioCtx.destination);
-
-    ambientGain = audioCtx.createGain();
-    ambientGain.gain.setValueAtTime(0.08, audioCtx.currentTime); // Volume sutil da música de fundo
-    ambientGain.connect(masterGain);
   }
 
   if (audioCtx.state === 'suspended') {
@@ -42,150 +34,13 @@ export function isMuted() {
 }
 
 /**
- * Inicia a trilha sonora de ambientação generativa (música contínua orgânica)
- */
-export function startAmbientTrack() {
-  if (isAmbientPlaying || isAudioMuted) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  isAmbientPlaying = true;
-  ambientNodes = [];
-
-  const now = ctx.currentTime;
-
-  // Fade-in suave da trilha ambiente
-  if (ambientGain) {
-    ambientGain.gain.cancelScheduledValues(now);
-    ambientGain.gain.setValueAtTime(0.001, now);
-    ambientGain.gain.linearRampToValueAtTime(0.075, now + 1.8);
-  }
-
-  // Filtro passa-baixas quente modulado por LFO (respiração da planta)
-  const masterFilter = ctx.createBiquadFilter();
-  masterFilter.type = 'lowpass';
-  masterFilter.frequency.setValueAtTime(420, now);
-  masterFilter.Q.setValueAtTime(1.8, now);
-
-  const lfo = ctx.createOscillator();
-  const lfoGain = ctx.createGain();
-  lfo.type = 'sine';
-  lfo.frequency.setValueAtTime(0.05, now); // Ciclo lento de 20 segundos
-  lfoGain.gain.setValueAtTime(160, now);
-  lfo.connect(lfoGain);
-  lfoGain.connect(masterFilter.frequency);
-  lfo.start(now);
-  ambientNodes.push(lfo);
-
-  masterFilter.connect(ambientGain);
-
-  // Acorde Pad Orgânico (C#3, G#3, E4, D#4) - Ecosistema sonoro contemplativo
-  const freqs = [138.59, 207.65, 329.63, 311.13];
-
-  freqs.forEach((freq, idx) => {
-    const osc = ctx.createOscillator();
-    const oscGain = ctx.createGain();
-
-    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-    // Leve desafinação analógica (detune) para espacialidade e calor acústico
-    osc.frequency.setValueAtTime(freq, now);
-    osc.detune.setValueAtTime((idx - 1.5) * 2.5, now);
-
-    oscGain.gain.setValueAtTime(0.18 / freqs.length, now);
-
-    osc.connect(oscGain);
-    oscGain.connect(masterFilter);
-
-    osc.start(now);
-    ambientNodes.push(osc);
-  });
-
-  // Micro-gotas generativas e sinos de orvalho esporádicos (a cada 7-10s)
-  const scheduleChime = () => {
-    if (!isAmbientPlaying || isAudioMuted) return;
-    playAmbientChime();
-    const nextInterval = 6500 + Math.random() * 4500;
-    chimeIntervalId = setTimeout(scheduleChime, nextInterval);
-  };
-
-  chimeIntervalId = setTimeout(scheduleChime, 4000);
-}
-
-/**
- * Para a trilha sonora de ambientação com fade-out gradual
- */
-export function stopAmbientTrack() {
-  if (!isAmbientPlaying) return;
-  const ctx = getAudioContext();
-
-  if (ambientGain && ctx) {
-    const now = ctx.currentTime;
-    ambientGain.gain.cancelScheduledValues(now);
-    ambientGain.gain.linearRampToValueAtTime(0.0001, now + 1.2);
-  }
-
-  if (chimeIntervalId) {
-    clearTimeout(chimeIntervalId);
-    chimeIntervalId = null;
-  }
-
-  setTimeout(() => {
-    ambientNodes.forEach((node) => {
-      try {
-        node.stop();
-        node.disconnect();
-      } catch (e) {}
-    });
-    ambientNodes = [];
-    isAmbientPlaying = false;
-  }, 1300);
-}
-
-/**
- * Micro-sino generativo de orvalho que soa esporadicamente na trilha ambiente
- */
-function playAmbientChime() {
-  if (isAudioMuted) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-
-  const now = ctx.currentTime;
-  const chimeFreqs = [830.61, 987.77, 1108.73, 1318.51, 1479.98];
-  const chosenFreq = chimeFreqs[Math.floor(Math.random() * chimeFreqs.length)];
-
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(chosenFreq, now);
-
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(0.035, now + 0.05);
-  gain.gain.exponentialRampToValueAtTime(0.00001, now + 2.5);
-
-  osc.connect(gain);
-  gain.connect(masterGain);
-
-  osc.start(now);
-  osc.stop(now + 2.6);
-}
-
-/**
- * Alterna entre mutar e desmutar o áudio com controle inteligente da música ambiente
+ * Liga/desliga os efeitos sonoros (não há música de fundo, só sons de interação)
  */
 export function toggleAudioMute() {
   isAudioMuted = !isAudioMuted;
 
-  if (isAudioMuted) {
-    stopAmbientTrack();
-    if (masterGain && audioCtx) {
-      masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
-    }
-  } else {
-    if (masterGain && audioCtx) {
-      masterGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
-    }
-    startAmbientTrack();
+  if (masterGain && audioCtx) {
+    masterGain.gain.setValueAtTime(isAudioMuted ? 0 : 0.32, audioCtx.currentTime);
   }
 
   return isAudioMuted;

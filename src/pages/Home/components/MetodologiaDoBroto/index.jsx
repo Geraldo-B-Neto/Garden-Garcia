@@ -1,13 +1,13 @@
 import { useRef } from 'react';
 import SectionContainer from '../../../../components/SectionContainer';
 import { useElementParallax } from '../../../../utils/useParallax';
+import BrotoInterativo from '../BrotoInterativo';
 import styles from './styles.module.css';
 
 export default function MetodologiaDoBroto() {
   const sectionRef = useRef(null);
 
   // Múltiplos Parallaxes com diferentes velocidades e direções no fundo das etapas
-  const leafParallax = useElementParallax(sectionRef, 0.22);
   const secondaryParallax = useElementParallax(sectionRef, -0.16); // Contra-movimento
   const ringsParallax = useElementParallax(sectionRef, 0.32);
   const seedsParallax = useElementParallax(sectionRef, 0.12);
@@ -18,7 +18,7 @@ export default function MetodologiaDoBroto() {
       title: 'SEMENTE',
       cardClass: styles.card01,
       delayClass: 'delay1',
-      description: 'Conversa, briefing e escopo. Entendemos o problema antes de escrever código.',
+      description: 'Visita técnica e orçamento. Conhecemos o terreno, a luz do sol e o seu estilo antes de plantar qualquer coisa.',
       icon: <span className={styles.seedDot} />,
     },
     {
@@ -26,7 +26,7 @@ export default function MetodologiaDoBroto() {
       title: 'BROTO',
       cardClass: styles.card02,
       delayClass: 'delay2',
-      description: 'Design system e prototipação ágil. As primeiras linhas de código e validação de fluxo.',
+      description: 'Projeto paisagístico. Escolhemos as espécies certas para o clima e desenhamos canteiros, caminhos e gramado.',
       icon: (
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
           <path d="M12 22 L12 8" stroke="#14201A" strokeWidth="2.5" strokeLinecap="round" />
@@ -39,7 +39,7 @@ export default function MetodologiaDoBroto() {
       title: 'CRESCIMENTO',
       cardClass: styles.card03,
       delayClass: 'delay3',
-      description: 'Desenvolvimento full stack, testes contínuos e refinamento constante em sprints.',
+      description: 'Implantação. Limpeza do lote, preparo e adubação do solo, plantio das mudas e da grama.',
       icon: (
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
           <path d="M12 22 L12 5" stroke="#14201A" strokeWidth="2.5" strokeLinecap="round" />
@@ -50,10 +50,10 @@ export default function MetodologiaDoBroto() {
     },
     {
       id: '04',
-      title: 'COLHEITA',
+      title: 'FLORADA',
       cardClass: styles.card04,
       delayClass: 'delay4',
-      description: 'Deploy, documentação completa e suporte para o projeto escalar com segurança.',
+      description: 'Manutenção. Poda, corte de grama, adubação e visitas periódicas para o jardim seguir bonito.',
       icon: (
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
           <path d="M12 22 L12 4" stroke="#14201A" strokeWidth="2.5" strokeLinecap="round" />
@@ -116,51 +116,32 @@ export default function MetodologiaDoBroto() {
         style={{ transform: `translate3d(0, ${secondaryParallax * 0.8}px, 0)` }}
         aria-hidden="true"
       >
-        <span>GERMINA // GROWTH_MATRIX.SYS</span>
-        <span>STAGE [01_SEMENTE -&gt; 04_COLHEITA]</span>
-        <span>LAT -15.7938 · LONG -47.8828</span>
+        <span>GARDEN GARCIA // CICLO DO JARDIM</span>
+        <span>ETAPAS [01 SEMENTE → 04 FLORADA]</span>
+        <span>PATROCÍNIO · MG · LAT -18.94 · LONG -46.99</span>
       </div>
 
       <SectionContainer>
-        {/* Cabeçalho da Seção com Ramo Principal */}
-        <div className={`${styles.headerRow} reveal`}>
-          <span className={styles.eyebrow}>
-            COMO TRABALHAMOS. CADA PROJETO PASSA PELAS MESMAS<br />
-            QUATRO ESTAÇÕES.
-          </span>
+        {/* Cabeçalho: texto à esquerda, broto interativo à direita */}
+        <div className={styles.headerGrid}>
+          <div className={`${styles.headerRow} reveal`}>
+            <span className={styles.eyebrow}>
+              COMO TRABALHAMOS. CADA JARDIM PASSA PELAS MESMAS<br />
+              QUATRO ESTAÇÕES.
+            </span>
 
-          <h2 className={styles.title}>
-            DO BROTO À
-            <span className={styles.highlight}>COLHEITA.</span>
-          </h2>
+            <h2 className={styles.title}>
+              DA SEMENTE À
+              <span className={styles.highlight}>FLORADA.</span>
+            </h2>
 
-          {/* Ramo Ilustrado em Outline Verde com Parallax Principal */}
-          <div
-            className={styles.leafIllustration}
-            style={{ transform: `translate3d(0, ${leafParallax}px, 0)` }}
-          >
-            <svg viewBox="0 0 280 380" fill="none" className={styles.leafSvg}>
-              <path
-                d="M140 370 L140 70"
-                stroke="#C8E86B"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-              <path
-                d="M140 180 C140 180 250 160 255 30 C165 40 140 120 140 180 Z"
-                stroke="#C8E86B"
-                strokeWidth="2.8"
-                fill="none"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M140 260 C140 260 50 250 20 160 C90 150 135 210 140 260 Z"
-                stroke="#C8E86B"
-                strokeWidth="2.8"
-                fill="none"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <p className={styles.headerHint}>
+              Cuidado constante faz o jardim crescer. Experimente: regue o broto até ele florir.
+            </p>
+          </div>
+
+          <div className={styles.brotoSlot}>
+            <BrotoInterativo className={styles.broto} />
           </div>
         </div>
 

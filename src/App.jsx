@@ -1,34 +1,21 @@
 import { useState, useEffect } from 'react';
 import MainLayout from './layout/MainLayout';
 import Home from './pages/Home';
-import Projetos from './pages/Projetos';
 import Contato from './pages/Contato';
 import ArticleDetail from './pages/ArticleDetail';
+import ServicoDetail from './pages/ServicoDetail';
+import Catalogo from './pages/Catalogo';
 import { useScrollReveal } from './utils/useScrollReveal';
-import { startAmbientTrack } from './utils/soundEffects';
+
+// Rotas de página começam com "#/". Qualquer outro hash (#servicos, #faq...) é uma âncora da Home.
+const isPageRoute = (hash) => hash.startsWith('#/');
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.hash || '#');
 
-  // Ativa o sistema de animações de entrada suave em todo o site
-  useScrollReveal();
-
-  // Inicia suavemente a trilha ambiente contínua na primeira interação do usuário
-  useEffect(() => {
-    const handleFirstGesture = () => {
-      startAmbientTrack();
-      window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('keydown', handleFirstGesture);
-    };
-
-    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
-    window.addEventListener('keydown', handleFirstGesture, { once: true });
-
-    return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('keydown', handleFirstGesture);
-    };
-  }, []);
+  // Ativa as animações de entrada; reobserva os elementos a cada troca de página
+  const routeKey = isPageRoute(currentPath) ? currentPath : 'home';
+  useScrollReveal(routeKey);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -39,13 +26,38 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // Rolagem: páginas abrem no topo; âncoras da Home rolam até a seção
+  useEffect(() => {
+    if (isPageRoute(currentPath)) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const id = currentPath.replace('#', '');
+    if (!id) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Espera a Home renderizar (ao voltar de outra página) antes de rolar
+    const timer = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [currentPath]);
+
   const renderCurrentPage = () => {
+    if (currentPath.startsWith('#/servico/')) {
+      const slug = currentPath.replace('#/servico/', '');
+      return <ServicoDetail key={slug} slug={slug} />;
+    }
     if (currentPath.startsWith('#/artigo/')) {
       const articleId = currentPath.replace('#/artigo/', '');
       return <ArticleDetail articleId={articleId} />;
     }
-    if (currentPath === '#/projetos') {
-      return <Projetos />;
+    if (currentPath === '#/catalogo' || currentPath.startsWith('#/catalogo/')) {
+      const category = currentPath.replace('#/catalogo', '').replace('/', '');
+      return <Catalogo key={category || 'todos'} initialCategory={category} />;
     }
     if (currentPath === '#/contato') {
       return <Contato />;
