@@ -1,5 +1,5 @@
 import SectionContainer from '../../../../components/SectionContainer';
-import { exampleTestimonials } from '../../../../data/testimonialsData';
+import { exampleTestimonials, showExampleTestimonials } from '../../../../data/testimonialsData';
 import { siteInfo, whatsappLink, mapsUrl } from '../../../../data/siteInfo';
 import { useContent } from '../../../../content/ContentContext';
 import { useGoogleReviews, googleWriteReviewUrl } from '../../../../content/useGoogleReviews';
@@ -46,9 +46,9 @@ export default function Depoimentos() {
     meta: [t.service, t.city].filter(Boolean).join(' · '),
   }));
 
-  // Exemplos só aparecem em desenvolvimento (npm run dev), nunca no site publicado
+  // Mockups (com etiqueta EXEMPLO) só enquanto não existir nenhuma avaliação real
   const realItems = [...googleItems, ...localItems];
-  const showExamples = import.meta.env.DEV && realItems.length === 0;
+  const showExamples = (showExampleTestimonials || import.meta.env.DEV) && realItems.length === 0;
   const items = showExamples
     ? exampleTestimonials.map((t, i) => ({ key: `ex-${i}`, source: 'example', name: t.name, rating: t.rating, text: t.text, meta: `${t.service} · ${t.city}` }))
     : realItems;
@@ -68,7 +68,11 @@ export default function Depoimentos() {
               <span>{google.total} {google.total === 1 ? 'AVALIAÇÃO' : 'AVALIAÇÕES'} NO GOOGLE ↗</span>
             </a>
           ) : (
-            items.length > 0 && <span className={styles.headerMeta}>{items.length} AVALIAÇÕES</span>
+            items.length > 0 && (
+              <span className={styles.headerMeta}>
+                {showExamples ? 'EXEMPLOS DE AVALIAÇÃO' : `${items.length} AVALIAÇÕES`}
+              </span>
+            )
           )}
         </div>
 
@@ -118,6 +122,13 @@ export default function Depoimentos() {
               </li>
             ))}
           </ul>
+        )}
+
+        {showExamples && (
+          <p className={styles.googleNote}>
+            Avaliações ilustrativas, só para mostrar como a seção vai ficar. As avaliações reais dos clientes
+            no Google entram aqui automaticamente.
+          </p>
         )}
 
         {googleItems.length > 0 && (
